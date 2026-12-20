@@ -560,7 +560,7 @@ response->print("<h3>Headers</h3>");
 response->print("<ul>");
 int headers = request->headers();
 for(int i=0;i<headers;i++){
-  AsyncWebHeader* h = request->getHeader(i);
+  const AsyncWebHeader* h = request->getHeader(i);
   response->printf("<li>%s: %s</li>", h->name().c_str(), h->value().c_str());
 }
 response->print("</ul>");
@@ -569,7 +569,7 @@ response->print("<h3>Parameters</h3>");
 response->print("<ul>");
 int params = request->params();
 for(int i=0;i<params;i++){
-  AsyncWebParameter* p = request->getParam(i);
+  const AsyncWebParameter* p = request->getParam(i);
   if(p->isFile()){
     response->printf("<li>FILE[%s]: %s, size: %u</li>", p->name().c_str(), p->value().c_str(), p->size());
   } else if(p->isPost()){

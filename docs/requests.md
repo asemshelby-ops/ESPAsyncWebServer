@@ -91,7 +91,7 @@ See the [URIMatcher example here](https://github.com/ESP32Async/ESPAsyncWebServe
 //List all parameters
 int params = request->params();
 for(int i=0;i<params;i++){
-  AsyncWebParameter* p = request->getParam(i);
+  const AsyncWebParameter* p = request->getParam(i);
   if(p->isFile()){ //p->isPost() is also true
     Serial.printf("FILE[%s]: %s, size: %u\n", p->name().c_str(), p->value().c_str(), p->size());
   } else if(p->isPost()){
@@ -103,15 +103,15 @@ for(int i=0;i<params;i++){
 
 //Check if GET parameter exists
 if(request->hasParam("download"))
-  AsyncWebParameter* p = request->getParam("download");
+  const AsyncWebParameter* p = request->getParam("download");
 
 //Check if POST (but not File) parameter exists
 if(request->hasParam("download", true))
-  AsyncWebParameter* p = request->getParam("download", true);
+  const AsyncWebParameter* p = request->getParam("download", true);
 
 //Check if FILE was uploaded
 if(request->hasParam("download", true, true))
-  AsyncWebParameter* p = request->getParam("download", true, true);
+  const AsyncWebParameter* p = request->getParam("download", true, true);
 
 //List all parameters (Compatibility)
 int args = request->args();
