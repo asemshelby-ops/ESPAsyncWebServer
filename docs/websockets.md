@@ -135,7 +135,7 @@ ws.text((uint32_t)client_id, (char*)text);
 ws.text((uint32_t)client_id, (uint8_t*)text, (size_t)len);
 //send text from PROGMEM to a client
 ws.text((uint32_t)client_id, PSTR("text"));
-const char flash_text[] PROGMEM = "Text to send"
+const char flash_text[] PROGMEM = "Text to send";
 ws.text((uint32_t)client_id, FPSTR(flash_text));
 //send text to all clients
 ws.textAll((char*)text);
@@ -217,9 +217,9 @@ void sendDataWs(AsyncWebSocketClient * client)
     doc["d"] = "abcdef";
     doc["e"] = "abcdefg";
     size_t len = measureJson(doc);
-    AsyncWebSocketMessageBuffer * buffer = ws.makeBuffer(len); //  creates a buffer (len + 1) for you.
+    AsyncWebSocketMessageBuffer * buffer = ws.makeBuffer(len); //  creates a buffer of size len.
     if (buffer) {
-        serializeJson(doc, (char *)buffer->get(), len + 1);
+        serializeJson(doc, buffer->get(), len);
         if (client) {
             client->text(buffer);
         } else {
@@ -231,7 +231,7 @@ void sendDataWs(AsyncWebSocketClient * client)
 
 ### Limiting the number of web socket clients
 
-Browsers sometimes do not correctly close the websocket connection, even when the close() function is called in javascript. This will eventually exhaust the web server's resources and will cause the server to crash. Periodically calling the cleanClients() function from the main loop() function limits the number of clients by closing the oldest client when the maximum number of clients has been exceeded. This can called be every cycle, however, if you wish to use less power, then calling as infrequently as once per second is sufficient.
+Browsers sometimes do not correctly close the websocket connection, even when the close() function is called in javascript. This will eventually exhaust the web server's resources and will cause the server to crash. Periodically calling the cleanupClients() function from the main loop() function limits the number of clients by closing the oldest client when the maximum number of clients has been exceeded. This can called be every cycle, however, if you wish to use less power, then calling as infrequently as once per second is sufficient.
 
 ```cpp
 void loop(){
